@@ -3,6 +3,14 @@
     const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
     return local.toISOString().slice(0, 10);
   };
+  const utcDateKey = (date = new Date()) => date.toISOString().slice(0, 10);
+
+  function previousUtcDateKey(key) {
+    const prior = new Date(`${key}T12:00:00Z`);
+    prior.setUTCDate(prior.getUTCDate() - 1);
+    return prior.toISOString().slice(0, 10);
+  }
+
   function recordCompletion(game) {
     const state = window.CrosswordStorage.get();
     if (state.completions.some((item) => item.id === game.id)) return false;
@@ -34,15 +42,31 @@
       hints: game.hintsUsed || 0,
     });
     stats.hintsUsed += game.hintsUsed || 0;
+    if (window.CrosswordIntelligence?.recordPuzzlePerformance) {
+      const updated = window.CrosswordIntelligence.recordPuzzlePerformance(state.playerModel, {
+        difficulty: game.difficulty,
+        category: game.category,
+        seed: game.seed,
+        elapsedSeconds: game.elapsedSeconds,
+        placements: game.placements,
+        wordObservations: game.wordObservations,
+        mistakes: game.mistakes,
+        hintsUsed: game.hintsUsed,
+        completed: true,
+      });
+      if (updated?.model) state.playerModel = updated.model;
+    }
     if (game.daily) {
-      state.daily[today] = { completed: true, seconds: game.elapsedSeconds };
+      const dailyToday = game.dailyDate || utcDateKey();
+      const dailyYesterday = previousUtcDateKey(dailyToday);
+      state.daily[dailyToday] = { completed: true, seconds: game.elapsedSeconds };
       const previousDaily = state.lastDailyCompletedDate;
-      stats.dailyStreak = previousDaily === yesterday ? stats.dailyStreak + 1 : previousDaily === today ? stats.dailyStreak : 1;
+      stats.dailyStreak = previousDaily === dailyYesterday ? stats.dailyStreak + 1 : previousDaily === dailyToday ? stats.dailyStreak : 1;
       stats.longestDailyStreak = Math.max(stats.longestDailyStreak, stats.dailyStreak);
-      state.lastDailyCompletedDate = today;
+      state.lastDailyCompletedDate = dailyToday;
     }
     window.CrosswordStorage.save();
     return true;
   }
-  window.CrosswordStatistics = { dateKey, recordCompletion };
+  window.CrosswordStatistics = { dateKey, utcDateKey, recordCompletion };
 })();

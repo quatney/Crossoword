@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#F5F5F7" />
+    <meta name="theme-color" content="#ECEEF2" />
     <meta
       name="description"
       content="A thoughtful crossword, made for a quieter moment."
@@ -16,206 +16,347 @@
     <script defer src="js/storage.js"></script>
     <script defer src="js/statistics.js"></script>
     <script defer src="js/validator.js"></script>
+    <script defer src="js/intelligence.js"></script>
     <script defer src="js/generator.js"></script>
     <script defer src="js/app.js"></script>
   </head>
   <body>
-    <header class="topbar">
-      <a class="brand" id="home-link" href="#home" aria-label="Crossword home"
-        ><span class="brand-mark" aria-hidden="true"
-          ><i></i><i></i><i></i><i></i></span
-        ><span>crossword<span class="brand-dot">.</span></span></a
-      >
-      <nav class="main-nav" aria-label="Main navigation">
-        <a class="nav-link active" href="#home" id="home-nav">Play</a>
-        <a class="nav-link" href="#daily" id="daily-link"
-          >Daily puzzle<span class="nav-new">TODAY</span></a
-        >
-      <a class="nav-link" href="#categories" id="category-nav">Explore</a>
-      </nav>
-      <div class="nav-actions">
-        <button
-          class="icon-button"
-          id="statistics-link"
-          type="button"
-          aria-label="View statistics"
-          title="Statistics"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 19V5m0 14h16M8 15v-4m4 4V7m4 8v-6m4 6V9" />
-          </svg></button
-        ><button
-          class="icon-button"
-          id="settings-link"
-          type="button"
-          aria-label="Open settings"
-          title="Settings"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="3" />
-            <path
-              d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.8.57l-.05.07h-3.4l-.03-.08a1.7 1.7 0 0 0-1.48-1.15l-.1-.01-2.95-1.7.02-.09a1.7 1.7 0 0 0-.57-1.8l-.07-.05v-3.4l.08-.03a1.7 1.7 0 0 0 1.15-1.48l.01-.1 1.7-2.95.09.02a1.7 1.7 0 0 0 1.8-.57l.05-.07h3.4l.03.08a1.7 1.7 0 0 0 1.48 1.15l.1.01 2.95 1.7-.02.09a1.7 1.7 0 0 0 .57 1.8l.07.05v3.4z"
-              transform="translate(-1 -1) scale(.95)"
-            />
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <main id="home" class="page-shell">
-      <section class="intro-row" aria-labelledby="page-heading">
-        <div>
-          <p class="eyebrow" id="puzzle-date">A fresh puzzle, made for you</p>
-          <h1 id="puzzle-title">A little space to think.</h1>
-          <p class="intro-copy">
-            Settle in, find a few letters, and see where they take you.
-          </p>
-        </div>
-        <div class="puzzle-meta">
-          <div class="timer-wrap">
-            <span class="meta-label">TIME</span
-            ><span class="timer-value" id="timer">00:00</span>
-          </div>
-          <button class="text-button" id="pause-button" type="button">
-            Pause
-          </button>
-        </div>
-      </section>
-
-      <section class="game-layout" aria-label="Crossword puzzle">
-        <div class="board-panel">
-          <div class="board-heading">
-            <div>
-              <span class="section-kicker">YOUR PUZZLE</span
-              ><span class="board-difficulty" id="difficulty-label"
-                >CONNECTED WORDS</span
-              >
+    <div class="macos-desktop">
+      <div class="macos-window">
+        <header class="topbar">
+          <div class="topbar-left">
+            <div class="window-controls" aria-hidden="true">
+              <span class="traffic-light close"></span>
+              <span class="traffic-light minimize"></span>
+              <span class="traffic-light maximize"></span>
             </div>
-            <button class="quiet-button" id="restart-puzzle" type="button">
-              Restart
+            <a class="brand" id="home-link" href="#home" aria-label="Crossword home">
+              <span class="brand-mark" aria-hidden="true">
+                <i></i><i></i><i></i><i></i>
+              </span>
+              <span>Crossword</span>
+            </a>
+          </div>
+
+          <nav class="main-nav" aria-label="Main navigation">
+            <a class="nav-link active" href="#home" id="home-nav">Play</a>
+            <a class="nav-link" href="#resume" id="resume-nav" aria-disabled="true" title="No bookmarked puzzle yet">Resume</a>
+            <a class="nav-link" href="#daily" id="daily-link">Daily Puzzle</a>
+            <a class="nav-link" href="#categories" id="category-nav">Explore</a>
+          </nav>
+
+          <div class="nav-actions">
+            <button
+              class="icon-button"
+              id="toolbar-music-toggle"
+              type="button"
+              aria-label="Mute soothing music"
+              aria-pressed="true"
+              title="Soothing music on"
+            >
+              <svg class="icon-music-on" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 18V6l10-2v12" />
+                <circle cx="6.5" cy="18" r="2.5" />
+                <circle cx="16.5" cy="16" r="2.5" />
+              </svg>
+              <svg class="icon-music-off" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 18V6l10-2v7" />
+                <circle cx="6.5" cy="18" r="2.5" />
+                <path d="m21 13-5 5m0-5 5 5" />
+              </svg>
+            </button>
+            <button
+              class="icon-button"
+              id="toolbar-sound-toggle"
+              type="button"
+              aria-label="Toggle sound effects"
+              aria-pressed="true"
+              title="Sound on"
+            >
+              <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+                <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                <path d="M18.5 6a8.5 8.5 0 0 1 0 12" />
+              </svg>
+              <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+                <path d="m21 9-6 6M15 9l6 6" />
+              </svg>
+            </button>
+            <button
+              class="icon-button"
+              id="statistics-link"
+              type="button"
+              aria-label="View statistics"
+              title="Statistics"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 19V5m0 14h16M8 15v-4m4 4V7m4 8v-6m4 6V9" />
+              </svg>
+            </button>
+            <button
+              class="icon-button"
+              id="settings-link"
+              type="button"
+              aria-label="Open settings"
+              title="Settings"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.8.57l-.05.07h-3.4l-.03-.08a1.7 1.7 0 0 0-1.48-1.15l-.1-.01-2.95-1.7.02-.09a1.7 1.7 0 0 0-.57-1.8l-.07-.05v-3.4l.08-.03a1.7 1.7 0 0 0 1.15-1.48l.01-.1 1.7-2.95.09.02a1.7 1.7 0 0 0 1.8-.57l.05-.07h3.4l.03.08a1.7 1.7 0 0 0 1.48 1.15l.1.01 2.95 1.7-.02.09a1.7 1.7 0 0 0 .57 1.8l.07.05v3.4z"
+                  transform="translate(-1 -1) scale(.95)"
+                />
+              </svg>
             </button>
           </div>
-          <div class="board-frame">
-            <div
-              id="crossword-grid"
-              class="crossword-grid"
-              role="grid"
-              aria-label="Crossword grid"
-              tabindex="0"
-            ></div>
-          </div>
-          <div class="progress-row">
-            <div class="progress-info">
-              <span>Progress</span><span id="progress-count">0 / 0 words</span>
-            </div>
-            <div
-              class="progress-track"
-              role="progressbar"
-              aria-label="Puzzle progress"
-              aria-valuemin="0"
-              aria-valuemax="100"
-            >
-              <span id="progress-fill"></span>
-            </div>
-            <div class="progress-foot">
-              <span id="progress-percent">0%</span
-              ><span class="mistake-text" id="mistake-count">No mistakes</span>
-            </div>
-          </div>
-        </div>
+        </header>
 
-        <aside class="clue-panel" aria-label="Clues and controls">
-          <section class="active-clue-card" aria-live="polite">
-            <div class="clue-topline">
-              <span class="clue-direction" id="active-clue-direction"
-                >Across</span
-              ><span class="clue-number-large" id="active-clue-number">—</span
-              ><span class="clue-shortcut">TAB TO MOVE</span>
+        <main id="home" class="page-shell">
+          <section class="intro-row" aria-labelledby="puzzle-title">
+            <div class="intro-text">
+              <h1 id="puzzle-title">Easy crossword</h1>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <p class="eyebrow" id="puzzle-date">A fresh puzzle, made for you</p>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span class="board-difficulty" id="difficulty-label">Connected words</span>
             </div>
-            <p id="active-clue-text">Choose a square to begin.</p>
-            <div class="clue-arrows">
-              <button id="prev-clue" type="button" aria-label="Previous clue">
-                ←</button
-              ><button id="next-clue" type="button" aria-label="Next clue">
-                →
+            <div class="puzzle-meta">
+              <div class="timer-wrap">
+                <span class="meta-label">Time</span>
+                <span class="timer-value" id="timer">00:00</span>
+              </div>
+              <div class="meta-actions">
+                <button class="mac-button bookmark-button" id="bookmark-button" type="button" title="Save this puzzle to resume later">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 4h12v16l-6-4-6 4V4Z" />
+                  </svg>
+                  <span id="bookmark-label">Bookmark</span>
+                </button>
+                <button class="mac-button" id="pause-button" type="button">
+                  Pause
+                </button>
+                <button class="mac-button" id="restart-puzzle" type="button">
+                  Restart
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="game-layout" aria-label="Crossword puzzle">
+            <div class="board-panel">
+              <div class="board-frame">
+                <div
+                  id="crossword-grid"
+                  class="crossword-grid"
+                  role="grid"
+                  aria-label="Crossword grid"
+                  tabindex="0"
+                ></div>
+                <div class="pause-overlay" id="pause-overlay" hidden>
+                  <div class="pause-card">
+                    <p class="pause-title">Puzzle paused</p>
+                    <p class="pause-copy">Take a breather. Your progress is saved.</p>
+                    <button class="tool-button primary-tool" id="resume-overlay-button" type="button">
+                      Resume puzzle
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="board-controls-bar">
+                <div class="progress-row">
+                  <div class="progress-info">
+                    <span id="progress-count">0 / 0 words</span>
+                    <span class="meta-sep" aria-hidden="true">·</span>
+                    <span id="progress-percent">0%</span>
+                    <span class="meta-sep" aria-hidden="true">·</span>
+                    <span class="mistake-text" id="mistake-count">No mistakes</span>
+                  </div>
+                  <div
+                    class="progress-track"
+                    role="progressbar"
+                    aria-label="Puzzle progress"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                  >
+                    <span id="progress-fill"></span>
+                  </div>
+                </div>
+
+                <div class="tool-group" aria-label="Word controls">
+                  <button
+                    class="tool-button primary-tool"
+                    id="check-word"
+                    type="button"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m5 12 4 4L19 6" />
+                    </svg>
+                    Check word
+                  </button>
+                  <button class="tool-button" id="reveal-letter" type="button">
+                    Reveal letter
+                  </button>
+                  <button class="tool-button" id="reveal-word" type="button">
+                    Reveal word
+                  </button>
+                  <button class="tool-button" id="clear-word" type="button">
+                    Clear word
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="clue-panel" aria-label="Clues and controls">
+              <section class="active-clue-card" aria-live="polite">
+                <div class="clue-topline">
+                  <div class="clue-badge-text">
+                    <span class="clue-direction" id="active-clue-direction"
+                      >Across</span
+                    >
+                    <span class="clue-number-large" id="active-clue-number">—</span>
+                    <span class="clue-length" id="active-clue-length"></span>
+                  </div>
+                  <div class="clue-nav-controls">
+                    <span class="clue-shortcut" title="Press Enter or Tab to switch clues">Enter · Tab</span>
+                    <button
+                      class="clue-nav-btn"
+                      id="prev-clue"
+                      type="button"
+                      aria-label="Previous clue"
+                      title="Previous clue"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M15 18l-6-6 6-6" />
+                      </svg>
+                    </button>
+                    <button
+                      class="clue-nav-btn"
+                      id="next-clue"
+                      type="button"
+                      aria-label="Next clue"
+                      title="Next clue"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M9 18l6-6-6-6" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <p id="active-clue-text">Choose a square to begin.</p>
+                <div class="clue-assist-bar" aria-label="Clue assistance">
+                  <button
+                    class="clue-assist-btn primary"
+                    id="ai-hint"
+                    type="button"
+                    title="Get a progressive rule-based hint"
+                  >
+                    Hint
+                  </button>
+                  <button
+                    class="clue-assist-btn is-warning"
+                    id="ai-explain-mistake"
+                    type="button"
+                    title="See why checked letters conflict or don’t fit"
+                    hidden
+                  >
+                    Explain mistake
+                  </button>
+                  <span class="clue-assist-meta" id="ai-hint-step"></span>
+                </div>
+                <div class="ai-hint-box" id="ai-hint-box" hidden>
+                  <span class="ai-hint-label" id="ai-hint-angle">Hint 1/3</span>
+                  <span class="ai-hint-body" id="ai-hint-body"></span>
+                  <button class="ai-hint-dismiss" id="ai-hint-dismiss" type="button" aria-label="Dismiss hint">×</button>
+                </div>
+              </section>
+
+              <div class="clue-tabs-bar">
+                <div class="clue-segmented" role="tablist" aria-label="Clue direction">
+                  <button
+                    class="clue-tab active"
+                    id="tab-across"
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    data-dir="across"
+                  >
+                    Across <span class="list-count" id="across-count">0</span>
+                  </button>
+                  <button
+                    class="clue-tab"
+                    id="tab-down"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    data-dir="down"
+                  >
+                    Down <span class="list-count" id="down-count">0</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="clue-lists">
+                <section class="clue-list-section" id="across-section" role="tabpanel" aria-labelledby="tab-across">
+                  <div
+                    class="clue-list"
+                    id="across-clues"
+                    aria-label="Across clues"
+                  ></div>
+                </section>
+                <section class="clue-list-section" id="down-section" role="tabpanel" aria-labelledby="tab-down" hidden>
+                  <div
+                    class="clue-list"
+                    id="down-clues"
+                    aria-label="Down clues"
+                  ></div>
+                </section>
+              </div>
+            </aside>
+          </section>
+
+          <section class="game-footer">
+            <p
+              class="status-message"
+              id="status-message"
+              role="status"
+              aria-live="polite"
+            ></p>
+
+            <div class="new-puzzle-wrap" id="categories">
+              <label for="difficulty-select" class="sr-only">Difficulty</label>
+              <select id="difficulty-select" aria-label="Select difficulty">
+                <option value="Auto">Adaptive</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+              <label for="category-select" class="sr-only">Category</label>
+              <select id="category-select" aria-label="Select category">
+                <option value="">Any category</option>
+              </select>
+              <button class="new-puzzle-button" id="new-puzzle" type="button">
+                New puzzle
               </button>
             </div>
           </section>
-          <div class="clue-lists">
-            <section class="clue-list-section">
-              <h2>
-                <span>Across</span
-                ><span class="list-count" id="across-count"></span>
-              </h2>
-              <div
-                class="clue-list"
-                id="across-clues"
-                aria-label="Across clues"
-              ></div>
-            </section>
-            <section class="clue-list-section">
-              <h2>
-                <span>Down</span
-                ><span class="list-count" id="down-count"></span>
-              </h2>
-              <div
-                class="clue-list"
-                id="down-clues"
-                aria-label="Down clues"
-              ></div>
-            </section>
-          </div>
-        </aside>
-      </section>
+        </main>
 
-      <section class="game-footer">
-        <div class="tool-group" aria-label="Word controls">
-          <button
-            class="tool-button primary-tool"
-            id="check-word"
-            type="button"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m5 12 4 4L19 6" /></svg
-            >Check word</button
-          ><button class="tool-button" id="reveal-letter" type="button">
-            Reveal letter</button
-          ><button class="tool-button" id="reveal-word" type="button">
-            Reveal word</button
-          ><button class="tool-button" id="clear-word" type="button">
-            Clear word
-          </button>
+        <div class="word-toast" id="word-toast" aria-hidden="true" hidden>
+          <span class="word-toast-icon" aria-hidden="true">✓</span>
+          <div class="word-toast-copy">
+            <strong class="word-toast-title" id="word-toast-title">Word solved</strong>
+            <span class="word-toast-detail" id="word-toast-detail"></span>
+          </div>
         </div>
-        <div class="new-puzzle-wrap" id="categories">
-          <label for="difficulty-select" class="sr-only">Difficulty</label
-          ><select id="difficulty-select" aria-label="Select difficulty">
-            <option>Easy</option>
-            <option>Medium</option>
-            <option>Hard</option></select
-          ><label for="category-select" class="sr-only">Category</label
-          ><select id="category-select" aria-label="Select category">
-            <option value="">Any category</option></select
-          ><button class="new-puzzle-button" id="new-puzzle" type="button">
-            New puzzle <span aria-hidden="true">↗</span>
-          </button>
-        </div>
-      </section>
-      <p
-        class="status-message"
-        id="status-message"
-        role="status"
-        aria-live="polite"
-      ></p>
-      <footer class="page-footer">
-        <span>Made for a quieter moment.</span
-        ><span>Letters are saved automatically on this device.</span>
-      </footer>
-    </main>
+      </div>
+    </div>
 
     <dialog class="modal" id="statistics-dialog" aria-labelledby="stats-title">
       <div class="modal-header">
         <div>
-          <p class="eyebrow">YOUR JOURNEY</p>
+          <p class="eyebrow">Your journey</p>
           <h2 id="stats-title">Statistics</h2>
         </div>
         <button
@@ -232,10 +373,10 @@
           <span>Puzzles completed</span><strong id="stats-completed">0</strong>
         </div>
         <div class="stat-card">
-          <span>Current streak</span><strong id="stats-streak">0 days</strong>
+          <span>Current streak</span><strong id="stats-streak">0</strong>
         </div>
         <div class="stat-card">
-          <span>Longest streak</span><strong id="stats-longest">0 days</strong>
+          <span>Longest streak</span><strong id="stats-longest">0</strong>
         </div>
         <div class="stat-card">
           <span>Average time</span><strong id="stats-average">—</strong>
@@ -257,10 +398,11 @@
         </div>
       </div>
     </dialog>
+
     <dialog class="modal" id="settings-dialog" aria-labelledby="settings-title">
       <div class="modal-header">
         <div>
-          <p class="eyebrow">MAKE IT YOURS</p>
+          <p class="eyebrow">Preferences</p>
           <h2 id="settings-title">Settings</h2>
         </div>
         <button
@@ -272,52 +414,84 @@
           ×
         </button>
       </div>
-      <div class="setting-row">
-        <div>
-          <strong>Appearance</strong
-          ><span>Choose a softer look for any hour.</span>
+      <div class="setting-group">
+        <div class="setting-row">
+          <div>
+            <strong>Appearance</strong>
+            <span>Switch between light and dark window styles.</span>
+          </div>
+          <button class="tool-button" id="theme-toggle" type="button">
+            Use dark theme
+          </button>
         </div>
-        <button class="tool-button" id="theme-toggle" type="button">
-          Use dark theme
-        </button>
-      </div>
-      <div class="setting-row">
-        <div>
-          <strong>Sound effects</strong><span>Optional, subtle tones for game actions.</span>
+        <div class="setting-row">
+          <div>
+            <strong>Sound effects</strong>
+            <span>Subtle tones for keystrokes and solved words.</span>
+          </div>
+          <button class="tool-button" id="sound-toggle" type="button" aria-pressed="false">
+            Sound off
+          </button>
         </div>
-        <button class="tool-button" id="sound-toggle" type="button" aria-pressed="false">Sound off</button>
-      </div>
-      <div class="setting-row">
-        <div>
-          <strong>Reset this device</strong
-          ><span>Remove saved letters, preferences and stats.</span>
+        <div class="setting-row">
+          <div>
+            <strong>Soothing music</strong>
+            <span>Gentle ambient chords while you solve.</span>
+          </div>
+          <button class="tool-button" id="music-toggle" type="button" aria-pressed="true">
+            Music on
+          </button>
         </div>
-        <button class="danger-button" id="reset-data" type="button">
-          Reset data
-        </button>
+        <div class="setting-row">
+          <div>
+            <strong>Reset this device</strong>
+            <span>Remove saved letters, preferences, and statistics.</span>
+          </div>
+          <button class="danger-button" id="reset-data" type="button">
+            Reset data
+          </button>
+        </div>
       </div>
     </dialog>
+
     <dialog
       class="modal completion-modal"
       id="completion-dialog"
       aria-labelledby="completion-title"
     >
-      <div class="completion-mark" aria-hidden="true">✓</div>
-      <p class="eyebrow">NICELY DONE</p>
-      <h2 id="completion-title">Puzzle complete.</h2>
-      <p id="completion-message">A lovely solve.</p>
-      <div class="completion-time-wrap">
-        <span>Your time</span><strong id="completion-time">00:00</strong>
+      <canvas class="confetti-canvas" id="confetti-canvas" aria-hidden="true"></canvas>
+      <div class="completion-content">
+        <div class="completion-mark" aria-hidden="true">✓</div>
+        <p class="eyebrow">Nicely done</p>
+        <h2 id="completion-title">Puzzle complete.</h2>
+        <p id="completion-message">A lovely solve.</p>
+        <div class="completion-time-wrap">
+          <span>Your time</span><strong id="completion-time">00:00</strong>
+        </div>
+        <div class="completion-summary">
+          <span>Score <strong id="completion-score">0</strong></span>
+          <span>Mistakes <strong id="completion-mistakes">0</strong></span>
+          <span>Hints <strong id="completion-hints">0</strong></span>
+        </div>
+        <div class="completion-actions">
+          <button class="tool-button primary-tool" id="close-completion" type="button">
+            Back to puzzle
+          </button>
+          <button class="tool-button" id="share-completion" type="button">
+            Share result
+          </button>
+        </div>
       </div>
-      <div class="completion-summary">
-        <span>Score <strong id="completion-score">0</strong></span>
-        <span>Mistakes <strong id="completion-mistakes">0</strong></span>
-        <span>Hints <strong id="completion-hints">0</strong></span>
-      </div>
-      <button class="new-puzzle-button" id="close-completion" type="button">
-        Back to the puzzle
-      </button>
-      <button class="tool-button" id="share-completion" type="button">Share result</button>
     </dialog>
+
+    <dialog class="modal confirm-modal" id="confirm-dialog" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">Confirm action</h2>
+      <p id="confirm-message"></p>
+      <div class="confirm-actions">
+        <button class="tool-button" id="confirm-cancel" type="button">Cancel</button>
+        <button class="tool-button primary-tool" id="confirm-accept" type="button">Continue</button>
+      </div>
+    </dialog>
+
   </body>
 </html>
