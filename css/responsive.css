@@ -1,0 +1,263 @@
+@media (max-width: 1000px) {
+  .topbar {
+    gap: 42px;
+  }
+  .page-shell {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .game-layout {
+    grid-template-columns: minmax(380px, 1fr) minmax(300px, 0.9fr);
+    gap: 18px;
+  }
+  .board-panel {
+    padding: 17px;
+  }
+  .clue-lists {
+    padding-left: 15px;
+    padding-right: 14px;
+  }
+  .clue-list-section + .clue-list-section {
+    padding-left: 11px;
+    margin-left: 8px;
+  }
+  .tool-group {
+    gap: 5px;
+  }
+  .tool-button {
+    padding: 8px 9px;
+  }
+  .new-puzzle-wrap {
+    gap: 5px;
+  }
+  .new-puzzle-wrap select {
+    max-width: 112px;
+  }
+}
+@media (max-width: 760px) {
+  .topbar {
+    height: 64px;
+    padding: 0 20px;
+    gap: 25px;
+  }
+  .main-nav {
+    gap: 18px;
+  }
+  .nav-link {
+    font-size: 11px;
+  }
+  .nav-new {
+    display: none;
+  }
+  .page-shell {
+    padding: 32px 20px 20px;
+  }
+  .intro-row h1 {
+    font-size: 30px;
+  }
+  .game-layout {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+    margin: auto;
+  }
+  .board-panel {
+    padding: 16px;
+  }
+  .board-frame {
+    padding: 0;
+  }
+  .crossword-grid {
+    width: min(100%, 520px);
+  }
+  .clue-panel {
+    display: flex;
+    flex-direction: column;
+  }
+  .clue-lists {
+    grid-template-columns: 1fr 1fr;
+  }
+  .clue-list {
+    height: 180px;
+  }
+  .game-footer {
+    max-width: 600px;
+    margin: auto;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .tool-group {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .tool-button {
+    padding: 10px 5px;
+    font-size: 10px;
+  }
+  .new-puzzle-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+  }
+  .new-puzzle-wrap select {
+    max-width: none;
+    width: 100%;
+  }
+  .new-puzzle-button {
+    text-align: center;
+  }
+  .status-message {
+    max-width: 600px;
+    margin: 9px auto;
+  }
+  .page-footer {
+    max-width: 600px;
+    margin: auto;
+  }
+}
+@media (max-width: 480px) {
+  .topbar {
+    padding: 0 14px;
+    gap: 16px;
+  }
+  .brand {
+    font-size: 15px;
+    gap: 7px;
+  }
+  .brand-mark {
+    width: 21px;
+    height: 21px;
+  }
+  .main-nav {
+    gap: 13px;
+  }
+  .nav-link {
+    font-size: 10px;
+  }
+  .nav-actions {
+    gap: 0;
+  }
+  .icon-button {
+    width: 32px;
+    height: 34px;
+  }
+  .page-shell {
+    padding: 28px 12px 17px;
+  }
+  .intro-row {
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .intro-row h1 {
+    font-size: 27px;
+  }
+  .intro-copy {
+    font-size: 11px;
+    max-width: 230px;
+    line-height: 1.5;
+  }
+  .puzzle-meta {
+    gap: 10px;
+    padding-top: 14px;
+  }
+  .timer-value {
+    font-size: 16px;
+  }
+  .text-button {
+    font-size: 10px;
+  }
+  .board-panel {
+    padding: 12px 10px 13px;
+  }
+  .board-heading {
+    padding: 0 3px 11px;
+  }
+  .board-heading > div {
+    gap: 7px;
+  }
+  .board-difficulty {
+    font-size: 8px;
+  }
+  .cell-number {
+    top: 1px;
+    left: 2px;
+    font-size: 6px;
+  }
+  .cell-letter {
+    font-size: clamp(10px, 4.2vw, 18px);
+  }
+  .active-clue-card {
+    padding: 17px 16px;
+    min-height: 130px;
+  }
+  .active-clue-card p {
+    font-size: 15px;
+    margin-right: 55px;
+  }
+  .clue-arrows {
+    right: 13px;
+    bottom: 14px;
+  }
+  .clue-lists {
+    padding: 14px 10px 10px;
+  }
+  .clue-list-section + .clue-list-section {
+    padding-left: 9px;
+    margin-left: 7px;
+  }
+  .clue-item {
+    font-size: 9px;
+    padding: 6px 3px;
+    grid-template-columns: 16px 1fr;
+    gap: 4px;
+  }
+  .clue-list {
+    height: 178px;
+  }
+  .clue-shortcut {
+    font-size: 7px;
+  }
+  .tool-group {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tool-button {
+    font-size: 10px;
+  }
+  .new-puzzle-wrap {
+    grid-template-columns: 1fr 1fr;
+  }
+  .new-puzzle-button {
+    grid-column: span 2;
+  }
+  .page-footer {
+    font-size: 9px;
+    gap: 12px;
+    line-height: 1.5;
+  }
+  .stats-grid {
+    gap: 7px;
+  }
+  .stat-card {
+    padding: 10px;
+  }
+  .stat-card strong {
+    font-size: 17px;
+  }
+}
+@media (max-width: 350px) {
+  .nav-link {
+    font-size: 9px;
+  }
+  .topbar {
+    gap: 11px;
+    padding: 0 10px;
+  }
+  .main-nav {
+    gap: 9px;
+  }
+  .brand {
+    font-size: 13px;
+  }
+  .intro-row h1 {
+    font-size: 24px;
+  }
+}
